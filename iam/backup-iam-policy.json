@@ -1,0 +1,29 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowBackupBucketList",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket",
+        "s3:GetBucketLocation"
+      ],
+      "Resource": "arn:aws:s3:::<YOUR-BUCKET-NAME>"
+    },
+    {
+      "Sid": "AllowBackupObjectReadWrite",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:GetObject"
+      ],
+      "Resource": "arn:aws:s3:::<YOUR-BUCKET-NAME>/backups/*"
+    },
+    {
+      "Sid": "AllowBackupAlertsPublish",
+      "Effect": "Allow",
+      "Action": "sns:Publish",
+      "Resource": "arn:aws:sns:<AWS-REGION>:<AWS-ACCOUNT-ID>:automated-backup-alerts"
+    }
+  ]
+}

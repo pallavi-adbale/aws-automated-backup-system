@@ -1,0 +1,19 @@
+# Copy to config/backup.conf and customize for your environment.
+
+# Comma-separated or repeated source paths (for scripts/backup.sh use space-separated)
+BACKUP_SOURCES="/var/www/app /etc/nginx"
+BACKUP_DEST="./backups"
+BACKUP_PREFIX="prod_app"
+
+# Retention policy
+RETENTION_DAYS=7
+KEEP_LAST=5
+
+# Optional AWS integration (leave empty for local-only mode)
+AWS_REGION="ap-south-1"
+S3_BUCKET=""
+S3_PREFIX="backups"
+SNS_TOPIC_ARN=""
+
+# Logging
+LOG_FILE="./logs/backup.log"

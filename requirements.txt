@@ -1,0 +1,5 @@
+# Optional cloud dependencies (required only for --s3-bucket / --sns-topic-arn)
+boto3>=1.34.0
+
+# Testing
+pytest>=8.0.0
