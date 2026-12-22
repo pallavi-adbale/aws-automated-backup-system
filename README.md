@@ -8,7 +8,6 @@
 [![AWS S3](https://img.shields.io/badge/AWS-S3-569A31?style=for-the-badge&logo=amazons3&logoColor=white)](#aws-setup-used)
 [![AWS IAM](https://img.shields.io/badge/AWS-IAM-DD344C?style=for-the-badge&logo=amazoniam&logoColor=white)](iam/backup-iam-policy.json)
 [![AWS SNS](https://img.shields.io/badge/AWS-SNS-FF4F8B?style=for-the-badge&logo=amazonsns&logoColor=white)](#aws-setup-used)
-[![CI](https://img.shields.io/badge/GitHub_Actions-CI-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
 
 [Architecture](#-architecture) • [What Was Built](#-what-was-built) • [Screenshots](#-screenshots) • [How to Run](#-how-to-run) • [AWS Setup](#-aws-setup-used)
 
@@ -158,7 +157,6 @@ bash scripts/restore.sh restore ./backups/<archive>.tar.gz ./restored
 
 ```text
 aws-automated-backup-system/
-├── .github/workflows/ci.yml       # GitHub Actions CI
 ├── iam/
 │   └── backup-iam-policy.json     # Least-privilege IAM policy (S3 + SNS)
 ├── screenshots/                   # 8 live execution & AWS Console screenshots
