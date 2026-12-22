@@ -8,6 +8,8 @@ venv/
 # Backups & logs (local runs)
 backups/
 logs/
+demo_data/
+restored/
 *.tar.gz
 *.sha256
 *.log
@@ -15,6 +17,9 @@ logs/
 # Config / secrets
 config/backup.conf
 .env
+
+# Personal notes (keep local only)
+docs/INTERVIEW_GUIDE.md
 
 # OS / IDE
 .DS_Store

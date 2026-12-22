@@ -242,8 +242,6 @@ automated-backup-system/
 ├── .github/workflows/ci.yml       # GitHub Actions CI (Bash syntax + tests + Python tests)
 ├── config/
 │   └── backup.conf.example        # Environment configuration template
-├── docs/
-│   └── INTERVIEW_GUIDE.md         # Resume bullets & technical interview Q&A
 ├── iam/
 │   └── backup-iam-policy.json     # Least-privilege IAM policy (S3 + SNS)
 ├── screenshots/                   # 8 live execution & AWS Console screenshots
@@ -292,6 +290,6 @@ Every push and pull request to `main` triggers [`.github/workflows/ci.yml`](.git
 
 <div align="center">
 
-Built by **[Pallavi Adbale](https://github.com/pallavi-adbale)** • See [`docs/INTERVIEW_GUIDE.md`](docs/INTERVIEW_GUIDE.md) for resume bullets & interview Q&A
+Built by **[Pallavi Adbale](https://github.com/pallavi-adbale)**
 
 </div>
