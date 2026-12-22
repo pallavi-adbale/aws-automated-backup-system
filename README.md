@@ -18,54 +18,22 @@
 ## Architecture
 
 ```mermaid
-flowchart TB
-    subgraph HOST["WSL Linux Host"]
-        DATA[("Source Files<br/>(app.conf, db_dump.sql)")]
-    end
+flowchart LR
+    A[("Source Data<br/>(app.conf, db_dump.sql)")] --> B["backup.sh<br/>(tar.gz + SHA-256)"]
+    B --> C[("Local Backups<br/>+ Retention")]
+    B -->|"AES256"| D[("AWS S3<br/>(Standard-IA)")]
+    B -->|"Alerts"| E["SNS -> Gmail"]
+    F["IAM Policy<br/>(Least Privilege)"] -.-> D
+    F -.-> E
+    C --> G["restore.sh<br/>(Verify + Restore)"]
 
-    subgraph ENGINE["Backup Script (scripts/backup.sh)"]
-        direction LR
-        LOCK["Atomic Lock<br/>(mkdir lockfile)"]
-        TAR["Compress<br/>(tar -czf + excludes)"]
-        HASH["Integrity Proof<br/>(.sha256 + manifest.json)"]
-        RET["Retention Pruning<br/>(Days + Keep-Last)"]
-        LOCK --> TAR --> HASH --> RET
-    end
-
-    subgraph AWS["AWS Cloud (us-east-2)"]
-        direction LR
-        IAM["IAM Policy<br/>(Least Privilege)"]
-        S3[("S3 Bucket<br/>(pallavi-backup-demo-2026<br/>AES256 + Standard-IA)")]
-        SNS["SNS Topic<br/>(automated-backup-alerts)"]
-        MAIL["Gmail Alert<br/>([BACKUP SUCCESS])"]
-        SNS --> MAIL
-    end
-
-    subgraph DR["Restore & Verification (scripts/restore.sh)"]
-        direction LR
-        LIST["List Backups"]
-        VERIFY["SHA-256 Check<br/>(Blocks Tampered Files)"]
-        RESTORE["Safe Restore<br/>(Blocks ../ Paths)"]
-        LIST --> VERIFY --> RESTORE
-    end
-
-    DATA --> LOCK
-    HASH -->|"aws s3 cp"| S3
-    HASH -->|"Success / ERR Trap"| SNS
-    IAM -.->|"Scoped Access"| S3
-    IAM -.->|"sns:Publish"| SNS
-    RET -.->|"Local Archive"| LIST
-    S3 -.->|"Off-site Copy"| VERIFY
-
-    classDef host fill:#1e293b,stroke:#64748b,color:#f8fafc,stroke-width:1px
-    classDef engine fill:#0f2942,stroke:#38bdf8,color:#f0f9ff,stroke-width:1px
-    classDef aws fill:#2d1f0e,stroke:#f59e0b,color:#fffbeb,stroke-width:1px
-    classDef dr fill:#0e2f24,stroke:#34d399,color:#ecfdf5,stroke-width:1px
-
-    class HOST host
-    class ENGINE engine
-    class AWS aws
-    class DR dr
+    style A fill:#1e293b,stroke:#94a3b8,color:#f8fafc
+    style B fill:#0f2942,stroke:#38bdf8,color:#f0f9ff
+    style C fill:#1e293b,stroke:#94a3b8,color:#f8fafc
+    style D fill:#2d1f0e,stroke:#f59e0b,color:#fffbeb
+    style E fill:#2d1f0e,stroke:#f59e0b,color:#fffbeb
+    style F fill:#2a1520,stroke:#f43f5e,color:#fff1f2
+    style G fill:#0e2f24,stroke:#34d399,color:#ecfdf5
 ```
 
 ---
