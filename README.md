@@ -17,23 +17,10 @@
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    A[("Source Data<br/>(app.conf, db_dump.sql)")] --> B["backup.sh<br/>(tar.gz + SHA-256)"]
-    B --> C[("Local Backups<br/>+ Retention")]
-    B -->|"AES256"| D[("AWS S3<br/>(Standard-IA)")]
-    B -->|"Alerts"| E["SNS -> Gmail"]
-    F["IAM Policy<br/>(Least Privilege)"] -.-> D
-    F -.-> E
-    C --> G["restore.sh<br/>(Verify + Restore)"]
-
-    style A fill:#1e293b,stroke:#94a3b8,color:#f8fafc
-    style B fill:#0f2942,stroke:#38bdf8,color:#f0f9ff
-    style C fill:#1e293b,stroke:#94a3b8,color:#f8fafc
-    style D fill:#2d1f0e,stroke:#f59e0b,color:#fffbeb
-    style E fill:#2d1f0e,stroke:#f59e0b,color:#fffbeb
-    style F fill:#2a1520,stroke:#f43f5e,color:#fff1f2
-    style G fill:#0e2f24,stroke:#34d399,color:#ecfdf5
+```text
+Source Files ──► backup.sh (tar.gz + SHA-256) ──┬──► Local Backups (+ Retention) ──► restore.sh (Verify & Restore)
+                                                ├──► AWS S3 (AES256, Standard-IA) ◄──┐
+                                                └──► AWS SNS ──► Gmail Alert      ◄──┴── IAM Policy (Least Privilege)
 ```
 
 ---
